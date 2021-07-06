@@ -109,7 +109,6 @@ The projects below are loosely sorted into categories, but often touch more than
 *   Add github actions CI tool that runs build tests on each PR
     *   Possible extensions: basic run test (make run gets to blank shell),  \
 code formatting, etc
-*   Support[ github.io](http://github.io/) pages that auto-build the Theseus documentation (src + book)
 
 
 # Completed
@@ -132,4 +131,6 @@ code formatting, etc
     *   The drop handler for EmbeddedMappedPages must extract and re-create the original MappedPages so that it can be properly dropped.
     *   Note: this is available in the [`embedded_mapped_pages` branch in the upstream](https://github.com/theseus-os/Theseus/commit/3534c6ca1245c428a73adf39314f34afc6b1e0ba), but it hasn't been merged because it still needs documentation and introduces some additional unsafe code. Plus, I haven't seen a true need for it yet, so I'm saving it for later. upstream.
 *   Offer basic C toolchain
-    * Available in [Kevin's branch](https://github.com/kevinaboos/Theseus/tree/cross_compiler_c)
+    * Merged into the main branch.
+*   Support GitHub pages that auto-build the Theseus documentation, both the source-level and book docs. 
+    * Merged into the main branch, thanks to @apogeeoak. 
