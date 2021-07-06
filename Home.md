@@ -120,11 +120,11 @@ code formatting, etc
 *   Properly deallocate frames when dropping & unmapping a MappedPages object.
     *   Can likely avoid having to store an arbitrary number of "Allocated Frames" objects in the parent Mapped Pages object, because we can obtain the exact frames that each page was mapped to while we are walking the page tables to unmap them (clear those PTEs)
 *   Add “embedded” MappedPages feature to encode a MappedPages object at the end of its own memory
-    *   ```
+    *   ```rust
         struct EmbeddedMappedPages&lt;T> {
             inner: T,
-	    // fields of MappedPages are at the end
-	    embedded: (p4_frame, AllocatedPages, EntryFlags),
+            // fields of MappedPages are at the end
+            embedded: (p4_frame, AllocatedPages, EntryFlags),
         } 
         ```
     *   Before creating it, require that the size of T is smaller than the size of the underlying memory region minus the size of the inner Mapped pages fields
