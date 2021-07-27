@@ -51,8 +51,6 @@ The projects below are loosely sorted into categories, but often touch more than
 *   Add support for Intel integrated graphics card
 *   Add USB support
     *   See the old PR #92 for a partial implementation / starting point
-*   Real FS support
-    *   See the FAT32 PR #194 for a mostly finished implementation
 
 
 ## Memory
@@ -134,3 +132,5 @@ code formatting, etc
     * Merged into the main branch.
 *   Support GitHub pages that auto-build the Theseus documentation, both the source-level and book docs. 
     * Merged into the main branch, thanks to @apogeeoak. 
+*   Real FS support
+    *   Initial support for FAT32 was added in [0f27e79](0f27e797e65640d4e44ed3cd5d392a50d2b07cee), enabled by the [rust-fatfs crate](https://github.com/rafalh/rust-fatfs)
