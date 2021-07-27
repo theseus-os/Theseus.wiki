@@ -73,7 +73,6 @@ The projects below are loosely sorted into categories, but often touch more than
 
 ## Rust-oriented
 
-*   Create a generic abstraction that merges the implementation of `VirtualAddress` and `PhysicalAddress` together. This is [Issue #350](https://github.com/theseus-os/Theseus/issues/350).
 *   Create a generic abstraction that combines the core logic of the page and frame allocator, using Rust traits.
     *   Most of the logic is the same for every allocator, they just need to allocate and track metadata for different types of objects. 
     *   This generic abstraction would be agnostic to what is being allocated
@@ -134,3 +133,4 @@ code formatting, etc
     * Merged into the main branch, thanks to @apogeeoak. 
 *   Real FS support
     *   Initial support for FAT32 was added in [0f27e79](0f27e797e65640d4e44ed3cd5d392a50d2b07cee), enabled by the [rust-fatfs crate](https://github.com/rafalh/rust-fatfs)
+*   Create a generic abstraction that merges the implementation of `VirtualAddress` and `PhysicalAddress` together. This is [Issue #350](https://github.com/theseus-os/Theseus/issues/350).
