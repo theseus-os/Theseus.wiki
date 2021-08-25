@@ -26,6 +26,7 @@ The projects below are loosely sorted into categories, but often touch more than
 *   Create better abstraction for logging
     *   Save logs to memory (ringbuffer?) or file
     *   Either in addition to or instead of serial port
+    *   Generic high-level writer backends are supported in [358238c](https://github.com/theseus-os/Theseus/commit/358238c2fd5a48a6f3eb9bcd3caee2aea157cd08) and [d6b86b6](https://github.com/theseus-os/Theseus/commit/d6b86b6c46004513735079bed47ae21fc5d4b29d)
 *   Add support for UEFI bootloaders
     *   Partial support was added, but for ARM aarch64, not x86_64
 
@@ -57,9 +58,6 @@ The projects below are loosely sorted into categories, but often touch more than
 
 *   Re-add `MappedPagesMut`/`MappedPagesExec` dedicated types that perform compile-time checking for proper `EntryFlags`-related access.
     *   Kevin has 2 old branches for this, both work but need updating.
-*   Move `MappedPages::as_func()` into the crate manager code
-    *   Enables properly checking for function code size
-    *   Optionally use debug info to check that type signatures match
 *   Support huge pages
     *   Already partially started by Namitha & Bowen for CPSC626
     *   Modify `MappedPages`, `Page`, `PageRange`, and `PageAllocator` to support large/huge pages beyond 4KiB.
@@ -134,3 +132,7 @@ code formatting, etc
 *   Real FS support
     *   Initial support for FAT32 was added in [0f27e79](0f27e797e65640d4e44ed3cd5d392a50d2b07cee), enabled by the [rust-fatfs crate](https://github.com/rafalh/rust-fatfs)
 *   Create a generic abstraction that merges the implementation of `VirtualAddress` and `PhysicalAddress` together. This is [Issue #350](https://github.com/theseus-os/Theseus/issues/350).
+*   Move `MappedPages::as_func()` into the crate manager code
+    *   Enables properly checking for function code size
+    *   Realized in [fbe80b0](https://github.com/theseus-os/Theseus/commit/fbe80b056c75b23e4b51cf0bbd47cf17f05da671)
+    *   Optional improvement: use debug info to check that type signatures match
