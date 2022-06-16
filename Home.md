@@ -1,6 +1,8 @@
 Welcome to the Theseus wiki! 
 
-Currently this is used to track the status of ongoing Theseus projects as well as a to-do list of both large and small project ideas. 
+Note: we have a [new project tracker -- check it out here](https://github.com/orgs/theseus-os/projects/2)!
+
+Currently this is used as an informal space to dump project ideas.
 
 
 # Ongoing Projects and Project Ideas
@@ -64,6 +66,7 @@ The projects below are loosely sorted into categories, but often touch more than
     *   Use Rust generics to make the various Page/Frame-related types generic to page size, but make 4KiB the default. 
     *   Use of experimental const generics is preferred
 *   Add support for demand paging
+*   Support memory mapping of files within the `MappedPages` type
 *   Disable MMU and virtual addressing (on x86)
     *   Collapse virtual addresses and physical addresses into the same thing
     *   Idea: start by creating dummy versions of page allocator & mapper (`MappedPages`) that do nothing but return success.
