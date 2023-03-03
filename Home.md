@@ -78,9 +78,6 @@ The projects below are loosely sorted into categories, but often touch more than
     *   Most of the logic is the same for every allocator, they just need to allocate and track metadata for different types of objects. 
     *   This generic abstraction would be agnostic to what is being allocated
 *   Remove unsafely from task spawning (again...) and test on real hardware
-*   Bring intralinguality and safety to keyboard/mouse (PS2) devices
-*   Integrate async/await into Theseus
-    *   Already partially started, based on Caihua / Ketaki's CPSC 626 project
 *   Use const generics and/or min specialization in various places where beneficial
     *   e.g., interrupt handlers, primitive arrays
 *   PeekFS-style idea - expose kernel states via filesystem
@@ -139,3 +136,7 @@ code formatting, etc
     *   Optional improvement: use debug info to check that type signatures match
 *   Clippy support
     *   Follow and apply its suggestions for code improvements/fixes
+*   Bring intralinguality and safety to keyboard/mouse (PS2) devices
+    *   Completed thanks to @hecatia-elegua
+*   Integrate async/await into Theseus
+    *   Initial async executor is now complete, called `dreadnought`. Still needs improvement.
