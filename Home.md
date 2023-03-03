@@ -93,7 +93,7 @@ The projects below are loosely sorted into categories, but often touch more than
 ## Legacy compatibility
 
 *   Port Rust’s std lib to Theseus
-    *   Huge project, may initially require libc support
+    *   Currently in progress; mostly done. See https://github.com/theseus-os/rust/issues/12
 *   Implement libc for Theseus
     *   Currently in progress
 *   Support basic libc functions & data types
@@ -102,8 +102,6 @@ The projects below are loosely sorted into categories, but often touch more than
 
 ## Other projects / meta-level projects
 
-*   Clippy support
-    *   Follow and apply its suggestions for code improvements/fixes
 *   Add github actions CI tool that runs build tests on each PR
     *   Possible extensions: basic run test (make run gets to blank shell),  \
 code formatting, etc
@@ -139,3 +137,5 @@ code formatting, etc
     *   Enables properly checking for function code size
     *   Realized in [fbe80b0](https://github.com/theseus-os/Theseus/commit/fbe80b056c75b23e4b51cf0bbd47cf17f05da671)
     *   Optional improvement: use debug info to check that type signatures match
+*   Clippy support
+    *   Follow and apply its suggestions for code improvements/fixes
