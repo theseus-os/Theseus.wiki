@@ -19,8 +19,6 @@ The projects below are loosely sorted into categories, but often touch more than
     *   Example test cases: ATA driver, e1000, etc
         *   Start with devices that are easy to add/remove via QEMU
 *   Use blocking locks, events, channels, etc. instead of spin locks that waste CPU
-*   Disable preemption only instead of all interrupts
-    *   More efficient when accessing sensitive task-related states
 *   Redesign wait events and/or condition variables
     *   Use proper guard types with Drop handlers
 *   Push stack traces after panics/exceptions to VGA terminal instead of just to the serial log
@@ -29,8 +27,6 @@ The projects below are loosely sorted into categories, but often touch more than
     *   Save logs to memory (ringbuffer?) or file
     *   Either in addition to or instead of serial port
     *   Generic high-level writer backends are supported in [358238c](https://github.com/theseus-os/Theseus/commit/358238c2fd5a48a6f3eb9bcd3caee2aea157cd08) and [d6b86b6](https://github.com/theseus-os/Theseus/commit/d6b86b6c46004513735079bed47ae21fc5d4b29d)
-*   Add support for UEFI bootloaders
-    *   Partial support was added, but for ARM aarch64, not x86_64
 
 
 ## Device Support
@@ -53,7 +49,7 @@ The projects below are loosely sorted into categories, but often touch more than
 *   Add DMA support to ATA disk driver
 *   Add support for Intel integrated graphics card
 *   Add USB support
-    *   See the old PR #92 for a partial implementation / starting point
+    * Already in progress, Nathan Royer is actively working on this (Oct 2023)
 
 
 ## Memory
@@ -61,7 +57,7 @@ The projects below are loosely sorted into categories, but often touch more than
 *   Re-add `MappedPagesMut`/`MappedPagesExec` dedicated types that perform compile-time checking for proper `EntryFlags`-related access.
     *   Kevin has 2 old branches for this, both work but need updating.
 *   Support huge pages
-    *   Already partially started by Namitha & Bowen for CPSC626
+    *   Nearly complete as of October 2023 -- in progress by Noah Mogenson ([see PR #1016](https://github.com/theseus-os/Theseus/pull/1016))
     *   Modify `MappedPages`, `Page`, `PageRange`, and `PageAllocator` to support large/huge pages beyond 4KiB.
     *   Use Rust generics to make the various Page/Frame-related types generic to page size, but make 4KiB the default. 
     *   Use of experimental const generics is preferred
@@ -83,6 +79,8 @@ The projects below are loosely sorted into categories, but often touch more than
 *   PeekFS-style idea - expose kernel states via filesystem
     *   Use debug information to do so programmatically
 *   Create "interpreter" that can invoke arbitrary OS functions dynamically
+    *   The `Rhai` scripting language works on Theseus, but isn't yet fully integrated.
+        * See [PR #907](https://github.com/theseus-os/Theseus/pull/907) for a small start on it.
     *   Avoids having to create & build another very basic application
     *   e.g., one could type  `call page_allocator::dump_state()`
 
@@ -99,14 +97,18 @@ The projects below are loosely sorted into categories, but often touch more than
 
 ## Other projects / meta-level projects
 
-*   Add github actions CI tool that runs build tests on each PR
-    *   Possible extensions: basic run test (make run gets to blank shell),  \
-code formatting, etc
+* Use `rustfmt` with a TOML configuration
+    * Also add a CI pass that checks or imposes said formatting constraints
 
 
 # Completed
 
-
+* Disable preemption only instead of all interrupts
+    *   More efficient when accessing sensitive task-related states
+*   Add support for UEFI bootloaders
+    *   Partial support was added, but for ARM aarch64, not x86_64
+*   Implement true CPU-local storage
+*   Add github actions CI tool that runs build tests on each PR
 *   Write a better page allocator or frame allocator
     *   Track allocations with a safe, dynamic data structure, but avoid cyclical allocation
     *   Transparently support early pre-heap allocations
